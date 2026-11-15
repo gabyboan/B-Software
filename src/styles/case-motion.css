@@ -25,10 +25,25 @@ html[data-home] { overflow-anchor:none; }
 @media(prefers-reduced-motion:no-preference) {
   .case-motion:not(.calendar-enabled).motion-ready .case-list > article { transition:translate .65s cubic-bezier(.2,.7,.2,1),box-shadow .4s; }
   .case-motion:not(.calendar-enabled).motion-ready .case-list > article:not(.case-entered) { translate:0 22px; }
-  .case-in-view .price-label { animation:case-label-float 4s ease-in-out infinite alternate; }
+  .price-visual::before,.price-visual::after { animation:price-halo-expand 5.6s cubic-bezier(.2,.55,.4,1) infinite; animation-play-state:paused; }
+  .price-visual::after { animation-delay:-2.8s; }
+  .case-in-view:not([inert]) .price-visual::before,.case-in-view:not([inert]) .price-visual::after { animation-play-state:running; }
+  .price-label { animation:case-label-float 4s ease-in-out infinite alternate; animation-play-state:paused; }
+  .case-in-view:not([inert]) .price-label { animation-play-state:running; }
   .case-in-view .label-online { animation-delay:-1.3s; }.case-in-view .label-date { animation-delay:-2.6s; }
   .rrhh-page .diagram-edge.sync,.rrhh-page .diagram-edge.read { stroke-dasharray:7 6; animation:edge-flow 3s linear infinite; }
   @keyframes case-label-float { to { translate:0 -6px; } }
+  @keyframes price-halo-expand {
+    0% { opacity:0; transform:translate(-50%,-50%) scale(.85); }
+    18% { opacity:.9; }
+    65% { opacity:.48; }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(3.2); }
+  }
   @keyframes edge-flow { to { stroke-dashoffset:-26; } }
+}
+@media(max-width:650px) {
+  .price-card .price-visual .label-local { top:8%; left:7%; }
+  .price-card .price-visual .label-online { top:auto; right:6%; bottom:14%; }
+  .price-card .price-visual .label-date { bottom:3%; left:7%; }
 }
 @media(max-width:650px) { .calendar-controls { align-items:flex-start; flex-direction:column; gap:14px; } .calendar-tabs { width:100%; gap:4px; } .calendar-tabs button { justify-content:center; flex:1; gap:5px; padding:0 7px; font-size:.7rem; } .calendar-tabs button span { font-size:.62rem; } .calendar-arrows { align-self:flex-end; } }
