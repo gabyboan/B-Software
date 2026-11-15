@@ -80,6 +80,11 @@ test("navigation closes on mobile and diagram supports keyboard reset", async ({
     await expect(page.locator(".mobile-nav")).not.toHaveAttribute("open", "");
   }
   await page.goto("/proyectos/gestion-recursos-humanos/?lang=es");
+  if (isMobile) {
+    await expect(page.locator(".diagram-mobile-overview")).toBeVisible();
+    await expect(page.locator(".diagram-map")).not.toHaveAttribute("open", "");
+    await page.locator(".diagram-map > summary").click();
+  }
   const node = page.locator('[data-node="gestion"]');
   const initial = await node.evaluate(element => (element as HTMLElement).style.left);
   await node.focus();

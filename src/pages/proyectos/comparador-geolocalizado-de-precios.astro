@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import "../../styles/project-pages.css";
 
 const title = "Comparador geolocalizado de precios | Caso B-Software";
 const description =
@@ -66,18 +67,19 @@ const structuredData = {
 <Layout {title} {description} {canonical} ogType="article" bodyClass="price-case-page" navVariant="compact">
   <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <main class="price-case">
+  <main class="price-case project-case">
     <article>
       <header class="price-hero">
         <a class="back-link" href="/#proyectos">← Volver a casos</a>
-        <p class="case-label">Caso de estudio · Producto mobile-first</p>
+        <p class="case-label">Tiago Market · Caso de estudio</p>
         <div class="price-heading">
-          <h1>Comparar precios también es comparar certeza.</h1>
+          <h1>Comparar precios con evidencia.</h1>
           <div>
             <p>
               Una aplicación para explorar productos, precios y sucursales sin convertir una referencia online en una afirmación local.
             </p>
             <span>Investigación y demostración técnica</span>
+            <a class="project-hero-action" href="https://gabyboan.github.io/tiago-market/" target="_blank" rel="noopener noreferrer">Probar la demo web <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <dl class="price-facts">
@@ -86,6 +88,11 @@ const structuredData = {
           <div><dt>Acceso</dt><dd>RPCs · RLS</dd></div>
           <div><dt>Criterio</dt><dd>Evidencia · fecha · alcance</dd></div>
         </dl>
+        <nav class="project-index" aria-label="Secciones del caso de estudio">
+          <a href="#tiago-current-title">La demo <span aria-hidden="true">↓</span></a>
+          <a href="#flow-title">El recorrido <span aria-hidden="true">↓</span></a>
+          <a href="#sources-title">Las fuentes <span aria-hidden="true">↓</span></a>
+        </nav>
       </header>
 
       <section class="project-evidence" aria-labelledby="tiago-current-title">
@@ -177,8 +184,13 @@ const structuredData = {
 
       <section class="case-contact">
         <div><p class="case-label">¿Tenés datos difíciles de interpretar?</p><h2>Podemos definir una primera etapa verificable.</h2></div>
-        <a class="button primary" href="/#contacto">Conversemos</a>
+        <a class="button primary" href="/contacto/">Conversemos <span aria-hidden="true">↗</span></a>
       </section>
+      <nav class="project-next" aria-label="Otros proyectos">
+        <span>Seguí explorando</span>
+        <a href="/proyectos/gestion-recursos-humanos/"><small>Sistemas internos</small><strong>Gestión de Recursos Humanos</strong><span aria-hidden="true">↗</span></a>
+        <a href="/proyectos/nido-inmobiliaria/"><small>Producto inmobiliario</small><strong>Nido Inmobiliaria</strong><span aria-hidden="true">↗</span></a>
+      </nav>
     </article>
   </main>
 

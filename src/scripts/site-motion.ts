@@ -23,7 +23,7 @@ function setup() {
     animate(element, [{ transform: 'translateY(22px)' }, { transform: 'translateY(0)' }], Math.min(index * 55, 250), 800);
   });
 
-  const selector = '.home-heading, .problem-grid > article, .services-list > article, .method-list > li, .trust-list > article, .quote-grid > article, .about-strip > div, .project-evidence, .rrhh-heading, .contact-intro';
+  const selector = '.home-heading, .problem-grid > article, .services-list > article, .method-list > li, .trust-list > article, .quote-grid > article, .about-strip > div, .project-evidence, .rrhh-heading, .contact-intro, .about-section > div, .principles-heading, .principles-list > article, .about-contact > div, .contact-form-panel, .legal-section';
   observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;

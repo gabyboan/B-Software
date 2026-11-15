@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import "../../styles/project-pages.css";
 
 const title = "Gestión de Recursos Humanos | Caso de estudio B-Software";
 const description =
@@ -73,14 +74,14 @@ const caseStudyStructuredData = {
 <Layout {title} {description} {canonical} ogType="article" bodyClass="rrhh-page">
   <script is:inline type="application/ld+json" set:html={JSON.stringify(caseStudyStructuredData)} />
 
-  <main class="rrhh-case">
+  <main class="rrhh-case project-case">
     <article>
       <header class="rrhh-hero">
         <a class="back-link" href="/#proyectos">← Volver a proyectos</a>
         <div class="rrhh-heading">
           <div>
             <p class="eyebrow">Caso de estudio · Gestión RRHH</p>
-            <h1>Un solo núcleo para los flujos de Recursos Humanos.</h1>
+            <h1>Recursos Humanos, con un núcleo compartido.</h1>
           </div>
           <p class="rrhh-lead">
             Las entradas operativas se normalizan en una misma arquitectura. Las aplicaciones consumen funciones y vistas controladas, no datos dispersos.
@@ -92,6 +93,11 @@ const caseStudyStructuredData = {
           <div><dt>Núcleo</dt><dd>Supabase · PostgreSQL</dd></div>
           <div><dt>Controles</dt><dd>Roles · RLS · RPCs</dd></div>
         </dl>
+        <nav class="project-index" aria-label="Secciones del caso de estudio">
+          <a href="#rrhh-current-title">Estado actual <span aria-hidden="true">↓</span></a>
+          <a href="#rrhh-map">Explorar el ecosistema <span aria-hidden="true">↓</span></a>
+          <a href="#systems-title">Ver productos <span aria-hidden="true">↓</span></a>
+        </nav>
       </header>
 
       <section class="project-evidence" aria-labelledby="rrhh-current-title">
@@ -106,7 +112,7 @@ const caseStudyStructuredData = {
         <div class="evidence-actions"><a href="https://github.com/gabyboan/hesm-gestion-rrhh/blob/main/docs/mockups/README.md" target="_blank" rel="noopener noreferrer">Ver capturas con datos ficticios ↗</a><a href="https://github.com/gabyboan/hesm-gestion-rrhh#probar-la-demo" target="_blank" rel="noopener noreferrer">Cómo probar la demo Windows ↗</a><a href="https://github.com/gabyboan/hesm-gestion-rrhh/blob/main/docs/ESTADO_ACTUAL.md" target="_blank" rel="noopener noreferrer">Consultar el estado documentado ↗</a></div>
       </section>
 
-      <section class="flow-section" aria-labelledby="flow-title">
+      <section class="flow-section" id="rrhh-map" aria-labelledby="flow-title">
         <div class="flow-intro">
           <div>
             <p class="flow-label">Arquitectura operativa</p>
@@ -116,11 +122,40 @@ const caseStudyStructuredData = {
         </div>
 
         <div class="rrhh-diagram">
+          <div class="diagram-mobile-overview">
+            <p class="diagram-mobile-core"><strong>Supabase · HESM</strong><span>Núcleo compartido de datos y reglas de acceso.</span></p>
+            <dl>
+              <div><dt>Legajo Digital</dt><dd>Personas y legajos</dd></div>
+              <div><dt>Gestión RRHH</dt><dd>Operación de escritorio</dd></div>
+              <div><dt>App Suplencias</dt><dd>Propuestas y coberturas</dd></div>
+              <div><dt>Consulta de Horas</dt><dd>Consulta de solo lectura</dd></div>
+            </dl>
+          </div>
+          <details class="diagram-map" open>
+            <summary>Explorar el mapa interactivo <span aria-hidden="true">+</span></summary>
           <div class="diagram-toolbar">
             <div class="diagram-legend" aria-label="Leyenda de conexiones">
-              <span class="diagram-legend-item"><i class="diagram-legend-line sync" aria-hidden="true"></i> consulta y actualización</span>
-              <span class="diagram-legend-item"><i class="diagram-legend-line read" aria-hidden="true"></i> consulta de solo lectura</span>
-              <span class="diagram-legend-item"><i class="diagram-legend-line module" aria-hidden="true"></i> módulo dependiente</span>
+              <span class="diagram-legend-item">
+                <svg class="diagram-legend-line sync" width="36" height="16" viewBox="0 0 36 16" aria-hidden="true" focusable="false">
+                  <path d="M8 8h20" />
+                  <path d="M2 8l6-4v8zm32 0-6-4v8z" fill="currentColor" stroke="none" />
+                </svg>
+                consulta y actualización
+              </span>
+              <span class="diagram-legend-item">
+                <svg class="diagram-legend-line read" width="36" height="16" viewBox="0 0 36 16" aria-hidden="true" focusable="false">
+                  <path d="M2 8h26" stroke-dasharray="4 3" />
+                  <path d="M34 8l-6-4v8z" fill="currentColor" stroke="none" />
+                </svg>
+                consulta de solo lectura
+              </span>
+              <span class="diagram-legend-item">
+                <svg class="diagram-legend-line module" width="36" height="16" viewBox="0 0 36 16" aria-hidden="true" focusable="false">
+                  <path d="M2 8h24.5" />
+                  <circle cx="30" cy="8" r="3.5" />
+                </svg>
+                módulo dependiente
+              </span>
             </div>
             <button class="diagram-reset" id="resetLayout" type="button">Restablecer disposición</button>
           </div>
@@ -171,6 +206,7 @@ const caseStudyStructuredData = {
             </div>
           </section>
             <p class="diagram-tip"><strong>Interacción:</strong> <span>Arrastrá nodos para reorganizar el mapa. Al pasar el cursor o enfocar una tarjeta, se resaltan sus conexiones. Con el teclado, usá las flechas para moverla; Mayús amplía el paso.</span></p>
+          </details>
         </div>
       </section>
 
@@ -230,8 +266,13 @@ const caseStudyStructuredData = {
 
       <section class="rrhh-cta">
         <div><p class="eyebrow">¿Tenés un proceso disperso?</p><h2>Podemos convertirlo en una primera etapa verificable.</h2></div>
-        <a class="button primary" href="/#contacto">Conversemos</a>
+        <a class="button primary" href="/contacto/">Conversemos <span aria-hidden="true">↗</span></a>
       </section>
+      <nav class="project-next" aria-label="Otros proyectos">
+        <span>Seguí explorando</span>
+        <a href="/proyectos/comparador-geolocalizado-de-precios/"><small>Aplicación Flutter</small><strong>Tiago Market</strong><span aria-hidden="true">↗</span></a>
+        <a href="/proyectos/nido-inmobiliaria/"><small>Producto inmobiliario</small><strong>Nido Inmobiliaria</strong><span aria-hidden="true">↗</span></a>
+      </nav>
     </article>
   </main>
 
@@ -241,6 +282,12 @@ const caseStudyStructuredData = {
     const edgeLayer = document.querySelector<SVGGElement>("#edgeLayer");
     const labelLayer = document.querySelector<SVGGElement>("#labelLayer");
     const resetButton = document.querySelector<HTMLButtonElement>("#resetLayout");
+    const mapDetails = document.querySelector<HTMLDetailsElement>(".diagram-map");
+    const compactMap = matchMedia("(max-width: 700px)");
+    const adaptMap = () => { if (mapDetails) mapDetails.open = !compactMap.matches; };
+    adaptMap();
+    compactMap.addEventListener("change", adaptMap);
+    mapDetails?.addEventListener("toggle", () => { if (mapDetails.open) dispatchEvent(new Event("resize")); });
 
     if (workspace && edgeLayer && labelLayer && resetButton) {
       const nodes = Object.fromEntries(
@@ -422,13 +469,9 @@ const caseStudyStructuredData = {
   .diagram-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 14px; flex-wrap: wrap; }
   .diagram-legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--diagram-muted); font-size: 12px; }
   .diagram-legend-item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-  .diagram-legend-line { position: relative; width: 34px; height: 10px; display: inline-block; }
-  .diagram-legend-line::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 1.5px solid var(--sync); }
-  .diagram-legend-line.sync::after { content: "◀  ▶"; position: absolute; top: -5px; left: 2px; color: var(--sync); font-size: 9px; letter-spacing: 9px; }
-  .diagram-legend-line.read::before { border-color: var(--read); border-top-style: dashed; }
-  .diagram-legend-line.read::after { content: "›"; position: absolute; right: -1px; top: -9px; color: var(--read); font-size: 22px; }
-  .diagram-legend-line.module::before { border-color: var(--module); opacity: .82; }
-  .diagram-legend-line.module::after { content: "○"; position: absolute; right: -1px; top: -7px; color: var(--module); font-size: 13px; }
+  .diagram-legend-line { display: block; width: 36px; height: 16px; flex: 0 0 36px; fill: none; stroke: currentColor; stroke-width: 1.5; color: var(--sync); }
+  .diagram-legend-line.read { color: var(--read); }
+  .diagram-legend-line.module { color: var(--module); }
   .diagram-reset { appearance: none; border: 1px solid rgb(255 255 255 / .16); border-radius: 7px; padding: 8px 11px; color: #d9d9df; background: rgb(255 255 255 / .03); font: inherit; font-size: 12px; cursor: pointer; transition: .18s ease; }
   .diagram-reset:hover { border-color: rgb(168 155 247 / .7); color: #fff; background: var(--sync-soft); }
   .diagram-viewport { overflow: auto; border: 1px solid rgb(255 255 255 / .09); border-radius: 12px; background: rgb(255 255 255 / .012); }

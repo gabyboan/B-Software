@@ -1,11 +1,49 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import "../styles/legal.css";
+
+const sections = [
+  {
+    "id": "legal-01",
+    "title": "Responsable del tratamiento"
+  },
+  {
+    "id": "legal-02",
+    "title": "Qué datos se pueden tratar"
+  },
+  {
+    "id": "legal-03",
+    "title": "Finalidades"
+  },
+  {
+    "id": "legal-04",
+    "title": "Formulario y WhatsApp"
+  },
+  {
+    "id": "legal-05",
+    "title": "Conservación y terceros"
+  },
+  {
+    "id": "legal-06",
+    "title": "Derechos de las personas"
+  },
+  {
+    "id": "legal-07",
+    "title": "Seguridad y cambios"
+  }
+];
 ---
 <Layout title="Política de privacidad | B-Software" description="Cómo B-Software trata los datos personales enviados por consultas, formularios, WhatsApp y preferencias del sitio." canonical="https://bsoftware.pages.dev/privacidad/" navVariant="compact">
   <main class="legal-page">
 <header class="legal-hero">
+<div class="legal-utilities">
 <a class="back-link" href="/">← Volver al inicio</a>
+<nav class="legal-policies" aria-label="Políticas del sitio">
+<a href="/privacidad/" aria-current="page">Privacidad</a>
+<a href="/terminos/">Términos</a>
+<a href="/cookies/">Cookies</a>
+</nav>
+</div>
 <p class="legal-eyebrow">Privacidad</p>
 <h1>Cómo se tratan tus datos.</h1>
 <div class="legal-intro">
@@ -32,8 +70,17 @@ import "../styles/legal.css";
 <strong>No se venden ni se ceden con fines publicitarios</strong>
 </article>
 </section>
+<div class="legal-reader">
+<details class="legal-index" open>
+<summary>En esta página <span aria-hidden="true">↓</span></summary>
+<nav aria-label="En esta página">
+<ol>
+{sections.map((section, index) => <li><a href={`#${section.id}`}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span></a></li>)}
+</ol>
+</nav>
+</details>
 <section class="legal-content" aria-label="Contenido legal">
-<article class="legal-section">
+<article class="legal-section" id="legal-01">
 <div>
 <span>01</span>
 <h2>Responsable del tratamiento</h2>
@@ -43,7 +90,7 @@ import "../styles/legal.css";
 <p>Para consultas vinculadas con privacidad o datos personales podés escribir a gabrielboan14@gmail.com.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-02">
 <div>
 <span>02</span>
 <h2>Qué datos se pueden tratar</h2>
@@ -57,7 +104,7 @@ import "../styles/legal.css";
 </ul>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-03">
 <div>
 <span>03</span>
 <h2>Finalidades</h2>
@@ -72,7 +119,7 @@ import "../styles/legal.css";
 </ul>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-04">
 <div>
 <span>04</span>
 <h2>Formulario y WhatsApp</h2>
@@ -82,7 +129,7 @@ import "../styles/legal.css";
 <p>Cuando enviás el mensaje por WhatsApp, email u otro canal externo, el tratamiento también queda sujeto a las políticas de la plataforma que uses.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-05">
 <div>
 <span>05</span>
 <h2>Conservación y terceros</h2>
@@ -92,7 +139,7 @@ import "../styles/legal.css";
 <p>B-Software no vende datos personales ni los usa para publicidad segmentada. Pueden intervenir proveedores técnicos necesarios, como Cloudflare Pages y Cloudflare Web Analytics para hosting, seguridad y métricas agregadas, WhatsApp para mensajería, GitHub para repositorios públicos o el proveedor de email.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-06">
 <div>
 <span>06</span>
 <h2>Derechos de las personas</h2>
@@ -102,7 +149,7 @@ import "../styles/legal.css";
 <p>Podés solicitar revisión o eliminación de tus datos escribiendo a gabrielboan14@gmail.com. La solicitud se responderá por el mismo canal o por un medio razonable de verificación.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-07">
 <div>
 <span>07</span>
 <h2>Seguridad y cambios</h2>
@@ -113,6 +160,7 @@ import "../styles/legal.css";
 </div>
 </article>
 </section>
+</div>
 <section class="legal-contact">
 <div>
 <p class="legal-eyebrow">Contacto</p>
@@ -124,4 +172,11 @@ import "../styles/legal.css";
 </div>
 </section>
 </main>
+<script>
+  const index = document.querySelector<HTMLDetailsElement>(".legal-index");
+  const compact = window.matchMedia("(max-width: 900px)");
+  const adaptIndex = () => { if (index) index.open = !compact.matches; };
+  adaptIndex();
+  compact.addEventListener("change", adaptIndex);
+</script>
 </Layout>

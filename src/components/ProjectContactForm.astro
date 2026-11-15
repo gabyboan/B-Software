@@ -1,10 +1,14 @@
 <form class="project-form" data-project-form novalidate>
   <div class="form-grid">
     <label>Nombre <input name="name" autocomplete="name" required maxlength="100" /></label>
-    <label>Empresa o actividad <span>(opcional)</span><input name="business" autocomplete="organization" maxlength="120" /></label>
-    <label class="form-wide">Email o WhatsApp <input name="contact" autocomplete="email" required maxlength="160" aria-describedby="contact-help" /></label>
+    <label>Email o WhatsApp <input name="contact" autocomplete="email" required maxlength="160" aria-describedby="contact-help" /></label>
     <small id="contact-help" class="form-help form-wide">Usaré este dato únicamente para responder tu consulta.</small>
-    <label class="form-wide">Qué necesitás resolver <textarea name="need" rows="5" minlength="20" maxlength="2000" required placeholder="Contame cómo trabajan hoy, qué se complica y qué resultado esperás."></textarea></label>
+    <label class="form-wide">Qué necesitás resolver <textarea name="need" rows="4" minlength="20" maxlength="2000" required placeholder="Contame cómo trabajan hoy, qué se complica y qué resultado esperás."></textarea></label>
+  </div>
+  <details class="form-context">
+    <summary>Agregar contexto <span>(opcional)</span><b aria-hidden="true">+</b></summary>
+    <div class="form-grid">
+    <label>Empresa o actividad <input name="business" autocomplete="organization" maxlength="120" /></label>
     <label>Tipo de proyecto
       <select name="type">
         <option value="Sin definir">Todavía no lo sé</option>
@@ -15,7 +19,8 @@
     </label>
     <label>Presupuesto estimado <span>(opcional)</span><input name="budget" maxlength="120" placeholder="Rango o referencia" /></label>
     <label class="form-wide">Plazo deseado <span>(opcional)</span><input name="timeline" maxlength="120" placeholder="Por ejemplo: este trimestre" /></label>
-  </div>
+    </div>
+  </details>
   <p class="form-privacy">Al continuar se abre WhatsApp para que revises el mensaje antes de enviarlo. Más información en <a href="/privacidad/">Privacidad</a>, <a href="/terminos/">Términos</a> y <a href="/cookies/">Cookies</a>.</p>
   <p class="form-status" data-form-status role="status" aria-live="polite"></p>
   <button class="button contact-submit" type="submit" disabled>Continuar en WhatsApp <span aria-hidden="true">↗</span></button>
@@ -78,6 +83,13 @@
 <style>
   .project-form { min-width:0; border:1px solid #ffffff40; border-radius:12px; padding:28px; color:#15202b; background:white; }
   .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 16px; }
+  .form-context { margin-top:22px; border-block:1px solid #d4d6cc; }
+  .form-context summary { display:flex; gap:8px; align-items:center; min-height:48px; cursor:pointer; font-size:.85rem; font-weight:550; list-style:none; }
+  .form-context summary::-webkit-details-marker { display:none; }
+  .form-context summary > span { font-weight:400; color:#5f6c7b; }
+  .form-context summary b { margin-left:auto; color:#3049bd; font-size:1.3rem; font-weight:400; }
+  .form-context[open] summary b { transform:rotate(45deg); }
+  .form-context .form-grid { padding-block:12px 24px; }
   label { display:flex; flex-wrap:wrap; gap:6px; align-content:start; font-size:.83rem; font-weight:750; }
   label > span { font-weight:400; color:#5f6c7b; }
   input, textarea, select { width:100%; min-height:46px; border:1px solid #aab4bf; border-radius:6px; padding:11px 12px; color:#15202b; background:#fff; font:inherit; font-size:1rem; }

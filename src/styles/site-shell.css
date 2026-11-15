@@ -1,0 +1,60 @@
+/* Shared identity and interaction rules, including the pages beyond the landing. */
+:root { --studio-surface:#f5f3ed; --studio-ink:#20221f; --studio-blue:#3049bd; --studio-line:#d4d6cc; }
+body { min-height:100svh; display:flex; flex-direction:column; background:var(--studio-surface); color:var(--studio-ink); }
+#main-content { flex:1; min-width:0; }
+h1,h2,h3 { text-wrap:balance; }
+body :is(.about-page,.contact-page,.not-found,.project-case) .eyebrow { display:block; width:fit-content; padding:0; border:0; border-radius:0; background:none; }
+:focus-visible { outline:2px solid var(--studio-blue); outline-offset:5px; }
+.button { border-radius:4px; min-height:48px; }
+.site-header { background:#fdfcf9f5; border-bottom:1px solid var(--studio-line); }
+.site-header.is-scrolled { background:#fdfcf9fa; box-shadow:0 8px 22px -20px #20221f88; }
+.site-header .nav-shell { padding-block:12px; }
+.site-header .brand-mark { border-radius:4px; background:#f1f0e9; border-color:var(--studio-line); }
+.site-header .nav-links a { position:relative; border-radius:0; }
+.site-header .nav-links a::after { content:''; position:absolute; inset:auto 12px 6px; height:1px; background:var(--studio-blue); transform:scaleX(0); transform-origin:left; }
+.site-header .nav-links a:hover,.site-header .nav-links a[aria-current] { color:var(--studio-blue); background:transparent; transform:none; }
+.site-header .nav-links a[aria-current]::after,.site-header .nav-links a:hover::after { transform:scaleX(1); }
+.site-header .nav-cta { gap:16px; border-radius:4px; box-shadow:none; background:var(--studio-blue); border-color:var(--studio-blue); }
+.site-header .language-switcher { border-radius:4px; border-color:var(--studio-line); }
+.site-header .language-option.active { background:var(--studio-ink); }
+.site-header .mobile-nav summary { gap:10px; min-height:44px; border-radius:4px; border-color:var(--studio-line); font-weight:550; }
+.menu-glyph { display:grid; gap:5px; width:14px; }
+.menu-glyph i { display:block; width:14px; height:1px; background:currentColor; }
+.mobile-nav[open] .menu-glyph i:first-child { transform:translateY(3px) rotate(45deg); }
+.mobile-nav[open] .menu-glyph i:last-child { transform:translateY(-3px) rotate(-45deg); }
+.site-header .mobile-nav nav { border-radius:4px; border-color:var(--studio-line); background:#fffef9; }
+.site-header .mobile-nav a[aria-current] { color:var(--studio-blue); background:#edf0fb; }
+body .project-form { border:1px solid var(--studio-line); border-radius:4px; background:#fffefb; color:var(--studio-ink); }
+body .project-form :is(input,textarea,select) { border-radius:3px; border-color:#b4bab0; background:#fffefb; color:var(--studio-ink); }
+body .project-form :is(input,textarea,select):focus { border-color:var(--studio-blue); outline:2px solid #3049bd24; outline-offset:2px; }
+body .project-form .contact-submit { border-radius:3px; background:var(--studio-ink); }
+body .project-form .contact-submit:hover { background:var(--studio-blue); }
+body .project-form .form-help { line-height:1.6; }
+.site-footer { background:#20221f; }
+.site-footer .footer-shell { padding-block:44px 18px; gap:28px 40px; }
+.site-footer .footer-logo { border-radius:4px; }
+.site-footer .footer-brand strong { font-size:1.15rem; }
+.site-footer .footer-statement { max-width:380px; color:#d0d5c9; }
+.site-footer .footer-contact a { color:#e1e4da; }
+.site-footer .footer-bottom { padding-top:14px; }
+.site-footer .footer-legal a { color:#bdc4b6; }
+@media(prefers-reduced-motion:no-preference) {
+  .site-header .nav-links a::after { transition:transform .25s cubic-bezier(.22,1,.36,1); }
+  .menu-glyph i { transition:transform .2s; }
+  .site-header .nav-cta span { transition:transform .25s; }
+  .site-header .nav-cta:hover span { transform:translate(2px,-2px); }
+  .mobile-nav[open] nav { animation:menu-open .2s cubic-bezier(.22,1,.36,1); }
+  @keyframes menu-open { from { opacity:.5; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+}
+@media(max-width:560px) {
+  .site-header .nav-shell { padding-block:10px; gap:8px; }
+  .site-header .brand { min-width:0; }
+  .site-header .brand-mark { width:36px; height:36px; }
+  .site-header .brand strong { font-size:.9rem; }
+  .site-header .brand small { font-size:.68rem; }
+  .site-footer .footer-shell { padding-block:32px 18px; }
+  body .project-form .form-privacy { font-size:.8125rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-header a,.site-header summary,.site-header .language-option { transition:none; }
+}

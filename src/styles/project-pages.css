@@ -1,0 +1,179 @@
+/* Case studies share a reading rhythm, while each product keeps its own palette. */
+/* Scope to the layout root so these shared rules also override Astro's scoped page styles. */
+#main-content .project-case .diagram-mobile-overview { display:none; }
+#main-content .project-case .diagram-map > summary { display:none; }
+#main-content .project-case {
+  --project-accent: #a89bf7;
+  --project-ink: #f4f4f6;
+  --project-muted: #b4b9c5;
+  --project-line: #ffffff29;
+}
+#main-content .project-case.price-case { --project-accent: #8ce5b2; --project-ink: #f2f4ef; --project-muted: #b5beb6; }
+#main-content .project-case.nido-page { --project-accent: #455c4c; --project-ink: #1b241e; --project-muted: #58635a; --project-line: #cbc9c2; }
+#main-content .project-case :is(h1,h2,h3) { text-wrap: balance; }
+#main-content .project-case :is(h1,h2) { overflow-wrap: normal; }
+#main-content .project-case :is(.rrhh-hero,.price-hero,.nido-hero) { padding-block: 40px 28px; }
+#main-content .project-case .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 24px; font-size: .875rem; }
+#main-content .project-case :is(.rrhh-heading,.price-heading,.nido-heading) { grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: clamp(32px,5vw,80px); align-items: end; }
+#main-content .project-case :is(.rrhh-heading,.price-heading,.nido-heading) h1 { max-width: 16ch; margin-top: 20px; font-size: clamp(2.8rem,5.4vw,5.2rem); font-weight:500; line-height: 1.04; letter-spacing: -.055em; }
+#main-content .project-case :is(.rrhh-lead,.price-heading > div > p,.nido-lead > p) { max-width: 45ch; color: var(--project-muted); font-size: 1.0625rem; line-height: 1.8; }
+#main-content .project-case :is(.eyebrow,.case-label,.nido-label,.section-number,.flow-label) { font-size: .75rem; letter-spacing: .09em; }
+#main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) { margin-top: 40px; }
+#main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) dd { font-size: .875rem; line-height: 1.6; font-weight: 650; }
+#main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) dt { font-size: .6875rem; line-height: 1.6; }
+#main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) > div { padding-block: 16px; }
+#main-content .project-case .project-hero-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; margin-top: 22px; border-bottom: 1px solid var(--project-accent); color: var(--project-accent); font-size: .875rem; font-weight: 750; }
+#main-content .project-case .project-hero-action > span { display: inline; margin: 0; border: 0; padding: 0; font-size: 1.2rem; }
+#main-content .project-case .project-index { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; }
+#main-content .project-case .project-index a { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; color: var(--project-muted); font-size: .8125rem; font-weight: 600; }
+#main-content .project-case .project-index a > span { color: var(--project-accent); }
+#main-content .project-case :is(a,button):focus-visible { outline: 2px solid var(--project-accent); outline-offset: 5px; }
+#main-content .project-case [id] { scroll-margin-top: 110px; }
+#main-content .project-case .project-evidence { padding-block: 42px; }
+#main-content .project-case .project-evidence > h2 { font-size: clamp(1.75rem,2.5vw,2.5rem); line-height: 1.18; letter-spacing: -.035em; }
+#main-content .project-case .project-evidence > p { max-width: 80ch; margin-top: 18px; font-size: .9375rem; line-height: 1.85; }
+#main-content .project-case .project-evidence > .section-number { margin-top: 0; color: var(--project-accent); font-size: .75rem; }
+#main-content .project-case .repository-updates { grid-template-columns: 1fr 1fr; gap: 32px; }
+#main-content .project-case .repository-updates p { font-size: .875rem; }
+#main-content .project-case .evidence-actions { gap: 6px 28px; }
+#main-content .project-case .evidence-actions a { font-size: .8125rem; }
+#main-content .project-case :is(.rrhh-summary,.principles-section,.systems-section,.case-section,.nido-section) { padding-block: 76px; }
+#main-content .project-case :is(.rrhh-summary,.principles-section,.decision-section,.solve-section,.learning-section) { gap: clamp(32px,5vw,72px); }
+#main-content .project-case :is(.rrhh-summary,.principles-heading,.systems-heading,.section-heading,.source-heading,.decision-section,.architecture-inner,.case-contact,.nido-section,.state-heading,.product-view-copy,.nido-cta) h2 { max-width: 22ch; font-size: clamp(1.9rem,3.2vw,3.2rem); line-height: 1.16; letter-spacing: -.04em; }
+#main-content .project-case :is(.summary-copy,.decision-copy) { padding-top: 0; font-size: 1rem; line-height: 1.85; }
+#main-content .project-case :is(.source-inner,.architecture-inner,.state-inner) { padding-block: 76px; }
+#main-content .project-case :is(.systems-heading,.section-heading,.decisions-heading) { grid-template-columns: .28fr .72fr; gap: 40px; }
+#main-content .project-case .systems-heading > h2 { grid-column: 1; }
+#main-content .project-case .systems-heading > p:last-child { grid-column: 2; }
+#main-content .project-case .system-tech small { color: #a9adb7; font-size: .8125rem; }
+#main-content .project-case .system-tech a { display: inline-flex; align-items: center; min-height: 44px; }
+#main-content .project-case .diagram-tip { font-size: .8125rem; line-height: 1.7; }
+#main-content .project-case .diagram-reset { min-height: 44px; font-size: .8125rem; }
+#main-content .project-case .rrhh-outcome { padding-block: 70px; }
+#main-content .project-case .rrhh-outcome blockquote { max-width: 32ch; font-size: clamp(2rem,3.8vw,3.7rem); line-height: 1.15; font-weight: 650; }
+#main-content .project-case .rrhh-outcome .outcome-tags { margin-top: 28px; }
+#main-content .project-case .price-stage { min-height: 510px; margin-block: 20px 0; border-radius: 4px; }
+#main-content .project-case .stage-copy { padding: 36px; }
+#main-content .project-case .stage-copy h2 { font-size: clamp(2rem,3.6vw,3.4rem); line-height: 1.14; }
+#main-content .project-case .visual-product { width: 200px; height: 200px; }
+#main-content .project-case .visual-source { min-width: 208px; }
+#main-content .project-case .source-local { top: 9%; left: 7%; }
+#main-content .project-case .source-online { top: 30%; right: 5%; }
+#main-content .project-case .source-observed { right: 12%; bottom: 10%; }
+#main-content .project-case .flow-list { margin-top: 38px; }
+#main-content .project-case .flow-list li { min-height: 190px; }
+#main-content .project-case .flow-list h3 { margin-top: 30px; }
+#main-content .project-case .case-outcome { padding-block: 70px; }
+#main-content .project-case .case-outcome blockquote { max-width: 27ch; font-size: clamp(2rem,4.1vw,4rem); line-height: 1.15; font-weight: 650; }
+#main-content .project-case .product-view { margin-top: 12px; border-radius: 4px; grid-template-columns: .65fr 1.35fr; }
+#main-content .project-case .product-view-copy { justify-content: center; padding: 32px; }
+#main-content .project-case .product-view-copy h2 { font-size: clamp(1.8rem,2.8vw,2.8rem); }
+#main-content .project-case .product-capture { margin: 28px; }
+#main-content .project-case .product-capture > a:first-child { border-radius: 5px; }
+#main-content .project-case .decisions-grid { grid-template-columns: 1fr 1fr; margin-top: 36px; }
+#main-content .project-case .decisions-grid article { min-height: 0; padding-block: 26px; }
+#main-content .project-case .decisions-grid article:nth-child(odd) { border-left: 0; padding-left: 0; }
+#main-content .project-case .decisions-grid article:nth-child(n+3) { border-top: 1px solid var(--project-line); }
+#main-content .project-case .decisions-grid h3 { margin-top: 20px; }
+#main-content .project-case :is(.rrhh-cta,.case-contact,.nido-cta) { padding-block: 64px; }
+#main-content .project-case :is(.rrhh-cta,.case-contact,.nido-cta) h2 { max-width: 24ch; font-size: clamp(1.9rem,3.2vw,3rem); line-height: 1.18; letter-spacing: -.04em; }
+#main-content .project-case .nido-cta { margin-bottom: 0; border-radius: 4px; }
+#main-content .project-case :is(.rrhh-cta,.case-contact,.nido-cta) .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 52px; }
+#main-content .project-case .project-next { display: grid; grid-template-columns: .6fr 1fr 1fr; gap: 36px; align-items: start; max-width: 1180px; margin: auto; padding: 42px 20px 64px; border-top: 1px solid var(--project-line); }
+#main-content .project-case .project-next > span { padding-top: 4px; color: var(--project-muted); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+#main-content .project-case .project-next > a { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 0 0 20px; border-bottom: 1px solid var(--project-line); }
+#main-content .project-case .project-next small { grid-column: 1 / -1; color: var(--project-muted); font-size: .75rem; }
+#main-content .project-case .project-next strong { color: var(--project-ink); font-size: 1.125rem; line-height: 1.5; font-weight: 650; }
+#main-content .project-case .project-next a > span { color: var(--project-accent); font-size: 1.5rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #main-content .project-case :is(.project-hero-action,.project-index a,.project-next a) { transition: color .2s ease,border-color .2s ease; }
+  #main-content .project-case :is(.project-hero-action,.project-index a,.project-next a) > span { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  #main-content .project-case .project-index a:hover { color: var(--project-ink); }
+  #main-content .project-case .project-index a:hover > span { transform: translateY(4px); }
+  #main-content .project-case :is(.project-hero-action,.project-next a):hover { border-color: var(--project-accent); }
+  #main-content .project-case :is(.project-hero-action,.project-next a):hover > span { transform: translate(3px,-3px); }
+  #main-content .project-case .visual-source { transition: transform .35s cubic-bezier(.22,1,.36,1),border-color .35s; }
+  #main-content .project-case .certainty-visual:hover .visual-source { transform: translateY(-4px); border-color: #66d89a80; }
+  #main-content .project-case .product-capture > a:first-child { transition: box-shadow .4s ease; }
+  #main-content .project-case .product-capture > a:first-child:hover { box-shadow: 0 22px 44px #1b241e30; }
+}
+@media (max-width:900px) {
+  #main-content .project-case :is(.rrhh-heading,.price-heading,.nido-heading) { grid-template-columns: 1fr; gap: 24px; }
+  #main-content .project-case :is(.rrhh-heading,.price-heading,.nido-heading) h1 { max-width: 19ch; font-size: clamp(2.8rem,7vw,4.4rem); }
+  #main-content .project-case :is(.rrhh-lead,.price-heading > div > p,.nido-lead > p) { max-width: 62ch; }
+  #main-content .project-case :is(.rrhh-summary,.principles-section,.decision-section,.solve-section,.learning-section,.systems-heading,.section-heading,.decisions-heading) { grid-template-columns: 1fr; }
+  #main-content .project-case .systems-heading > p:last-child { grid-column: auto; }
+  #main-content .project-case .price-stage { min-height: 0; }
+  #main-content .project-case .stage-copy { min-height: 0; padding: 32px; }
+  #main-content .project-case .certainty-visual { min-height: 500px; }
+  #main-content .project-case .product-view { grid-template-columns: 1fr; }
+  #main-content .project-case .product-view-copy { padding-bottom: 12px; }
+  #main-content .project-case .product-capture { margin: 20px 28px 28px; }
+  #main-content .project-case .project-next { grid-template-columns: 1fr 1fr; gap: 24px; }
+  #main-content .project-case .project-next > span { grid-column: 1 / -1; }
+}
+@media (max-width:700px) {
+  #main-content .project-case .diagram-mobile-overview { display:block; margin-bottom:20px; }
+  #main-content .project-case .diagram-mobile-core { display:grid; gap:10px; border:1px solid #a89bf780; border-radius:4px; padding:20px; background:#a89bf710; }
+  #main-content .project-case .diagram-mobile-core strong { color:#ddd6ff; font-size:1.125rem; font-weight:550; }
+  #main-content .project-case .diagram-mobile-core span { color:#c1c4cf; font-size:.8125rem; line-height:1.7; }
+  #main-content .project-case .diagram-mobile-overview dl { margin:0 0 0 16px; border-left:1px solid #a89bf766; padding-left:20px; }
+  #main-content .project-case .diagram-mobile-overview dl > div { position:relative; padding:18px 0; border-bottom:1px solid #ffffff20; }
+  #main-content .project-case .diagram-mobile-overview dl > div::before { content:''; position:absolute; top:27px; left:-20px; width:12px; height:1px; background:#a89bf7; }
+  #main-content .project-case .diagram-mobile-overview dt { color:#f4f4f6; font-size:.9375rem; font-weight:550; }
+  #main-content .project-case .diagram-mobile-overview dd { margin:6px 0 0; color:#b4b9c5; font-size:.8125rem; }
+  #main-content .project-case .diagram-map > summary { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:48px; border-block:1px solid #ffffff29; padding-block:12px; color:#d1ccff; font-size:.8125rem; font-weight:550; cursor:pointer; list-style:none; }
+  #main-content .project-case .diagram-map > summary::-webkit-details-marker { display:none; }
+  #main-content .project-case .diagram-map[open] > summary { margin-bottom:20px; }
+  #main-content .project-case .diagram-map[open] > summary span { rotate:45deg; }
+  #main-content .project-case .diagram-viewport { max-height:70svh; }
+}
+@media (max-width:560px) {
+  #main-content .project-case :is(.rrhh-hero,.price-hero,.nido-hero) { padding: 24px 20px 20px; }
+  #main-content .project-case .back-link { margin-bottom: 20px; }
+  #main-content .project-case :is(.rrhh-heading,.price-heading,.nido-heading) h1 { margin-top: 14px; font-size: clamp(2.5rem,10.8vw,3.4rem); line-height: 1.07; }
+  #main-content .project-case :is(.rrhh-lead,.price-heading > div > p,.nido-lead > p) { font-size: 1rem; line-height: 1.75; }
+  #main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) { grid-template-columns: 1fr 1fr; margin-top: 28px; }
+  #main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) > div { padding: 14px 12px 14px 0; border-top: 0; }
+  #main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--project-line); }
+  #main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  #main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) > div:nth-child(n+3) { border-top: 1px solid var(--project-line); }
+  #main-content .project-case .nido-facts > div:last-child { grid-column: 1 / -1; }
+  #main-content .project-case :is(.rrhh-facts,.price-facts,.nido-facts) dd { font-size: .8125rem; }
+  #main-content .project-case .project-index { gap: 2px 22px; margin-top: 14px; }
+  #main-content .project-case .project-index a { font-size: .8125rem; }
+  #main-content .project-case .project-evidence { padding: 36px 20px; }
+  #main-content .project-case .repository-updates { grid-template-columns: 1fr; gap: 24px; }
+  #main-content .project-case :is(.rrhh-summary,.principles-section,.systems-section,.case-section,.nido-section,.source-inner,.architecture-inner,.state-inner) { padding: 48px 20px; }
+  #main-content .project-case :is(.rrhh-summary,.principles-section,.decision-section,.solve-section,.learning-section,.state-inner,.section-heading,.decisions-heading) { gap: 28px; }
+  #main-content .project-case :is(.rrhh-summary,.principles-heading,.systems-heading,.section-heading,.source-heading,.decision-section,.architecture-inner,.case-contact,.nido-section,.state-heading,.product-view-copy,.nido-cta) h2 { font-size: clamp(1.8rem,7.7vw,2.3rem); line-height: 1.2; }
+  #main-content .project-case .flow-section { padding: 36px 20px 48px; }
+  #main-content .project-case .flow-intro h2 { font-size: 1.8rem; line-height: 1.2; }
+  #main-content .project-case .rrhh-diagram { padding: 12px; }
+  #main-content .project-case .diagram-legend { gap: 10px; }
+  #main-content .project-case .diagram-legend-item { white-space: normal; }
+  #main-content .project-case .systems-list { margin-top: 30px; }
+  #main-content .project-case .system-row { grid-template-columns: 24px 1fr; gap: 14px; }
+  #main-content .project-case :is(.rrhh-outcome,.case-outcome) { padding: 48px 20px; }
+  #main-content .project-case :is(.rrhh-outcome,.case-outcome) blockquote { font-size: clamp(1.9rem,8.2vw,2.5rem); }
+  #main-content .project-case .price-stage { margin-inline: 12px; }
+  #main-content .project-case .stage-copy { padding: 26px; }
+  #main-content .project-case .certainty-visual { min-height: 500px; }
+  #main-content .project-case .visual-product { width: 174px; height: 174px; top: 48%; }
+  #main-content .project-case .visual-product strong { font-size: 1rem; }
+  #main-content .project-case .visual-source { min-width: 0; width: calc(100% - 44px); padding: 12px; }
+  #main-content .project-case .source-local { top: 6%; left: 22px; }
+  #main-content .project-case .source-online { top: auto; right: 22px; bottom: 23%; }
+  #main-content .project-case .source-observed { right: 22px; bottom: 5%; }
+  #main-content .project-case .flow-list { gap: 0; margin-top: 28px; }
+  #main-content .project-case .flow-list li { display: grid; grid-template-columns: 30px 1fr; gap: 18px; min-height: 0; padding: 20px 0; }
+  #main-content .project-case .flow-list h3 { margin: 0; font-size: 1.2rem; }
+  #main-content .project-case .flow-list p { margin-top: 8px; }
+  #main-content .project-case .product-view { margin-inline: 12px; }
+  #main-content .project-case .product-view-copy { padding: 26px 20px 8px; }
+  #main-content .project-case .product-capture { margin: 14px 16px 24px; }
+  #main-content .project-case .decisions-grid { grid-template-columns: 1fr; margin-top: 28px; }
+  #main-content .project-case :is(.solve-list,.learning-list) article { grid-template-columns: 1fr; gap: 10px; }
+  #main-content .project-case :is(.rrhh-cta,.case-contact,.nido-cta) { padding: 48px 20px; gap: 24px; }
+  #main-content .project-case .project-next { grid-template-columns: 1fr; padding: 32px 20px 48px; gap: 22px; }
+}

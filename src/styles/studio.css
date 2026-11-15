@@ -78,3 +78,48 @@ body .professional-home.home-page .process-sheet { --process-position:0; positio
   body .professional-home.home-page .services-list h3 { font-size:1.3rem; }
   body .professional-home.home-page .hero-system { margin-right:8px; }
 }
+
+/* Keep the offer scannable; the details belong to the reader. */
+body .professional-home.home-page .case-section { padding-top:40px; }
+body .professional-home.home-page .home-heading { gap:24px 48px; }
+body .professional-home.home-page .services-list article { align-items:start; padding-block:24px; }
+body .professional-home.home-page .services-list .service-content { min-width:0; }
+.service-content > p { color:#535b55; line-height:1.7; font-size:.95rem; }
+.service-scope { margin-top:10px; }
+.service-scope summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; gap:16px; color:#3049bd; font-size:.85rem; font-weight:550; cursor:pointer; list-style:none; }
+.service-scope summary::-webkit-details-marker { display:none; }
+.service-scope summary span { display:block; font-size:1.25rem; }
+.service-scope[open] summary span { transform:rotate(45deg); }
+body .professional-home.home-page .services-list .service-scope dl { display:grid; gap:16px; padding-block:12px; }
+body .professional-home.home-page .services-list .service-scope a { display:inline-flex; align-items:center; gap:16px; min-height:44px; padding:0; margin-top:8px; }
+body .professional-home.home-page .problem-grid article { min-height:0; padding-block:24px; }
+body .professional-home.home-page .trust-inner { padding-block:72px; gap:64px; }
+body .professional-home.home-page .trust-heading h2 { font-size:clamp(2rem,3.3vw,3rem); line-height:1.14; letter-spacing:-.045em; font-weight:500; }
+body .professional-home.home-page .trust-list article { min-height:0; }
+body .professional-home.home-page .home-contact { background:#3049bd; border-radius:4px; }
+body .professional-home.home-page :is(.featured-case,.development-case) { border-radius:4px; }
+@media(max-width:900px) {
+ body .professional-home.home-page .trust-inner { gap:32px; }
+ body .professional-home.home-page .services-list article { grid-template-columns:24px minmax(0,1fr); gap:10px 16px; }
+ body .professional-home.home-page .services-list .service-content { grid-column:2; }
+ body .professional-home.home-page .problem-grid { grid-template-columns:1fr; }
+ body .professional-home.home-page .problem-grid article { display:grid; grid-template-columns:24px 1fr; gap:8px 16px; padding-block:20px; }
+ body .professional-home.home-page .problem-grid :is(h3,p,article > div) { grid-column:2; margin-top:0; }
+ body .professional-home.home-page .problem-grid article > div { margin-top:6px; }
+ body .professional-home.home-page .home-heading h2 { max-width:650px; }
+}
+@media(max-width:560px) {
+ body .professional-home.home-page .case-section { padding-top:20px; }
+ body .professional-home.home-page .home-hero { gap:28px; padding-block:32px 40px; }
+ body .professional-home.home-page .hero-system { padding:14px; }
+ body .professional-home.home-page .hero-scope { display:none; }
+ body .professional-home.home-page .technology-detail { min-height:0; padding-top:14px; }
+ body .professional-home.home-page .hero-project figcaption { gap:0; }
+ body .professional-home.home-page .trust-inner { padding-block:48px; }
+ body .professional-home.home-page .trust-list { grid-template-columns:1fr 1fr; }
+ body .professional-home.home-page .trust-list article { padding:20px 12px 20px 0; }
+ body .professional-home.home-page .trust-list article:nth-child(even) { padding-left:12px; }
+ body .professional-home.home-page .trust-list article:nth-child(odd) { border-right:1px solid #ffffff2e; }
+ body .professional-home.home-page .trust-list p { font-size:.875rem; margin-top:12px; }
+ body .professional-home.home-page .services-list h3 { font-size:1.2rem; }
+}

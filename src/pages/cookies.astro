@@ -1,11 +1,41 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import "../styles/legal.css";
+
+const sections = [
+  {
+    "id": "legal-01",
+    "title": "Estado actual"
+  },
+  {
+    "id": "legal-02",
+    "title": "Almacenamiento local"
+  },
+  {
+    "id": "legal-03",
+    "title": "Datos técnicos de infraestructura"
+  },
+  {
+    "id": "legal-04",
+    "title": "Servicios externos"
+  },
+  {
+    "id": "legal-05",
+    "title": "Cambios futuros"
+  }
+];
 ---
 <Layout title="Política de cookies | B-Software" description="Información sobre cookies, almacenamiento local, analítica y servicios externos utilizados por el sitio de B-Software." canonical="https://bsoftware.pages.dev/cookies/" navVariant="compact">
   <main class="legal-page">
 <header class="legal-hero">
+<div class="legal-utilities">
 <a class="back-link" href="/">← Volver al inicio</a>
+<nav class="legal-policies" aria-label="Políticas del sitio">
+<a href="/privacidad/">Privacidad</a>
+<a href="/terminos/">Términos</a>
+<a href="/cookies/" aria-current="page">Cookies</a>
+</nav>
+</div>
 <p class="legal-eyebrow">Cookies</p>
 <h1>Cookies mínimas, sin seguimiento publicitario.</h1>
 <div class="legal-intro">
@@ -32,8 +62,17 @@ import "../styles/legal.css";
 <strong>Podés borrar datos del navegador cuando quieras</strong>
 </article>
 </section>
+<div class="legal-reader">
+<details class="legal-index" open>
+<summary>En esta página <span aria-hidden="true">↓</span></summary>
+<nav aria-label="En esta página">
+<ol>
+{sections.map((section, index) => <li><a href={`#${section.id}`}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span></a></li>)}
+</ol>
+</nav>
+</details>
 <section class="legal-content" aria-label="Contenido legal">
-<article class="legal-section">
+<article class="legal-section" id="legal-01">
 <div>
 <span>01</span>
 <h2>Estado actual</h2>
@@ -44,7 +83,7 @@ import "../styles/legal.css";
 <p>La funcionalidad de idioma usa almacenamiento local del navegador para recordar si preferís ver el contenido en español o inglés.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-02">
 <div>
 <span>02</span>
 <h2>Almacenamiento local</h2>
@@ -54,7 +93,7 @@ import "../styles/legal.css";
 <p>Este dato queda en tu navegador y podés eliminarlo desde la configuración del navegador o limpiando los datos del sitio.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-03">
 <div>
 <span>03</span>
 <h2>Datos técnicos de infraestructura</h2>
@@ -65,7 +104,7 @@ import "../styles/legal.css";
 <p>Estos registros y métricas no se usan por B-Software para publicidad segmentada.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-04">
 <div>
 <span>04</span>
 <h2>Servicios externos</h2>
@@ -75,7 +114,7 @@ import "../styles/legal.css";
 <p>B-Software no controla esas tecnologías externas. Conviene revisar las políticas de cada plataforma si querés conocer su tratamiento específico.</p>
 </div>
 </article>
-<article class="legal-section">
+<article class="legal-section" id="legal-05">
 <div>
 <span>05</span>
 <h2>Cambios futuros</h2>
@@ -86,6 +125,7 @@ import "../styles/legal.css";
 </div>
 </article>
 </section>
+</div>
 <section class="legal-contact">
 <div>
 <p class="legal-eyebrow">Contacto</p>
@@ -97,4 +137,11 @@ import "../styles/legal.css";
 </div>
 </section>
 </main>
+<script>
+  const index = document.querySelector<HTMLDetailsElement>(".legal-index");
+  const compact = window.matchMedia("(max-width: 900px)");
+  const adaptIndex = () => { if (index) index.open = !compact.matches; };
+  adaptIndex();
+  compact.addEventListener("change", adaptIndex);
+</script>
 </Layout>

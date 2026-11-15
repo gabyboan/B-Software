@@ -7,7 +7,7 @@ const metrics=[
 ];
 ---
 <section id="metricas" class="numbers-section" aria-labelledby="numbers-title" data-slot-section>
-  <div class="numbers-heading"><p class="section-index">El portfolio, en números</p><h2 id="numbers-title">Datos concretos.<br/>Sin métricas infladas.</h2><p>Estos números describen el trabajo y la oferta publicados hoy; no son promesas comerciales ni resultados inventados.</p></div>
+  <div class="numbers-heading"><p class="section-index">El portfolio, en números</p><h2 id="numbers-title">Trabajo que podés explorar.</h2><p>Casos con decisiones documentadas, código para consultar y demos para recorrer antes de conversar sobre tu proyecto.</p></div>
   <div class="numbers-grid">{metrics.map((metric,index)=><article>
     <div class="flip-clock" data-flip-clock={metric.value} data-direction={index%2?'down':'up'} aria-hidden="true" data-no-translate>
       <span class="flip-half flip-top" data-base-top><span>{metric.value}</span></span>
@@ -20,12 +20,12 @@ const metrics=[
 </section>
 <script>import '../scripts/metric-flaps';</script>
 <style>
-  .numbers-section { max-width:1140px; margin:0 auto 48px; padding:44px; border:1px solid #262b37; border-radius:20px; color:#f1f2f7; background:#14171e; box-shadow:0 22px 55px -36px #11182788; }
+  .numbers-section { max-width:1140px; margin:0 auto 24px; padding:32px; border:1px solid #353a32; border-radius:4px; color:#f1f2eb; background:#20221f; }
   .numbers-heading { display:grid; grid-template-columns:1.15fr .85fr; gap:16px 64px; align-items:end; }
   .section-index { grid-column:1/-1; color:#adbaff; font-size:.68rem; font-weight:650; letter-spacing:.13em; text-transform:uppercase; }
   h2 { margin:0; font-size:clamp(1.9rem,3.2vw,2.75rem); font-weight:550; letter-spacing:-.04em; line-height:1.14; }
   .numbers-heading > p:last-child { max-width:390px; color:#b1b8c7; font-size:.9rem; line-height:1.8; }
-  .numbers-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; margin-top:38px; }
+  .numbers-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px; margin-top:28px; }
   article { position:relative; min-width:0; padding-top:26px; border-top:1px solid #ffffff20; }
   .flip-clock { --flap-height:132px; --flap-size:100px; position:relative; width:106px; height:var(--flap-height); border-radius:10px; perspective:650px; box-shadow:0 12px 20px #0005,0 1px 0 #fff2; }
   .flip-half { position:absolute; left:0; width:100%; height:50%; overflow:hidden; border:1px solid #ffffff0d; background:linear-gradient(#2a2e37,#22252d); color:#f5f6f9; }
@@ -44,5 +44,5 @@ const metrics=[
   h3 { margin-top:24px; font-size:.96rem; font-weight:550; line-height:1.35; }
   article p { margin-top:9px; max-width:190px; color:#abb4c7; font-size:.79rem; line-height:1.7; }
   @media(max-width:900px) { .numbers-section { margin-inline:20px; padding:32px; }.numbers-heading { grid-template-columns:1fr;gap:16px; }.numbers-grid { gap:24px; }.flip-clock { --flap-height:116px;--flap-size:88px;width:92px; } }
-  @media(max-width:560px) { .numbers-section { margin-inline:14px; padding:28px 22px; }.numbers-grid { grid-template-columns:1fr 1fr;gap:28px 20px; }.numbers-heading > p:last-child { font-size:.85rem; }.flip-clock { --flap-height:112px;--flap-size:84px;width:90px; } }
+  @media(max-width:560px) { .numbers-section { margin-inline:14px; padding:24px 20px; }.numbers-heading { gap:12px; }.numbers-heading h2 { font-size:1.7rem; }.numbers-grid { grid-template-columns:1fr 1fr;gap:22px 16px; margin-top:24px; }.numbers-heading > p:last-child { font-size:.85rem; line-height:1.65; }.flip-clock { --flap-height:80px;--flap-size:60px;width:64px; } article { padding-top:18px; } h3 { margin-top:16px; font-size:.9rem; } article p { margin-top:6px; font-size:.8rem; } }
 </style>

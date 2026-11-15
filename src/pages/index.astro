@@ -62,10 +62,7 @@ const services = [
 const problems = [
   { title: "Planillas desordenadas", problem: "Versiones duplicadas, carga manual y poca trazabilidad.", solution: "Un sistema central con reglas, estados e historial." },
   { title: "Datos repartidos", problem: "Información entre WhatsApp, papel, Excel y distintas personas.", solution: "Una fuente de datos accesible según roles y necesidades." },
-  { title: "Poco control operativo", problem: "Horas, tareas, clientes o stock difíciles de seguir.", solution: "Paneles y alertas que muestran qué pasó y qué falta." },
-  { title: "Una web que quedó atrás", problem: "El sitio es lento, no convierte o cuesta actualizarlo.", solution: "Una base moderna, rápida y orientada a consultas reales." },
   { title: "Una idea todavía incierta", problem: "No conviene financiar el producto completo sin validarlo.", solution: "Un MVP acotado para probar el flujo de mayor valor." },
-  { title: "Sistemas sin permisos claros", problem: "Accesos amplios, pasos opacos y cambios sin registro.", solution: "Autenticación, roles, RLS y trazabilidad desde la arquitectura." },
 ];
 
 const workSteps = [
@@ -76,23 +73,16 @@ const workSteps = [
 ];
 
 const assurances = [
-  { label: "Web", text: "Interfaces modernas, rápidas y adaptadas a escritorio y móvil." },
-  { label: "Mobile", text: "Aplicaciones Flutter para experiencias Android, iOS, web y escritorio." },
-  { label: "Acceso", text: "Autenticación, roles, RLS y permisos ajustados a cada canal." },
-  { label: "Datos", text: "PostgreSQL y Supabase con migraciones, restricciones y consultas mantenibles." },
-  { label: "Despliegue", text: "Publicación en Cloudflare con entornos y configuración documentada." },
-  { label: "Versionado", text: "GitHub, historial de cambios y backups acordes al riesgo del producto." },
-  { label: "Arquitectura", text: "Código modular para que agregar una función no obligue a rehacer el sistema." },
-  { label: "Handoff", text: "Documentación técnica y de operación para que el proyecto no dependa de memoria informal." },
+  { label: "Acceso y datos", text: "Roles y permisos según cada recorrido. Reglas de datos y cambios registrados desde la arquitectura." },
+  { label: "Pruebas", text: "Validación de los escenarios críticos antes de publicar, con especial atención a permisos, formularios y datos." },
+  { label: "Entrega", text: "Código versionado, despliegue documentado y una base que permita seguir construyendo por etapas." },
+  { label: "Continuidad", text: "Documentación técnica y de operación para entender el sistema, mantenerlo y acompañar su puesta en marcha." },
 ];
 
 const quoteFactors = [
-  { title: "Landing o sitio institucional", text: "Contenido, cantidad de páginas, identidad visual, formularios e integraciones." },
-  { title: "Migración o modernización", text: "Estado del sistema actual, contenido a preservar, redirecciones y riesgo de la transición." },
-  { title: "Panel administrativo", text: "Cantidad de roles, módulos, reportes, reglas y fuentes de datos." },
-  { title: "MVP", text: "Hipótesis a validar, recorrido central, plataformas y nivel de terminación necesario." },
-  { title: "Sistema de gestión", text: "Procesos involucrados, permisos, trazabilidad, migración de datos e integraciones." },
-  { title: "Aplicación móvil", text: "Plataformas, funciones nativas, backend, publicación y mantenimiento esperado." },
+  { title: "Alcance y recorridos", text: "Qué tiene que resolver la primera versión, para quién y en qué plataformas. Módulos, roles y criterios de aceptación." },
+  { title: "Datos e integraciones", text: "Información que hay que migrar, reglas del negocio y herramientas existentes que necesitan conectarse." },
+  { title: "Entrega y acompañamiento", text: "Plazos, despliegue, documentación y soporte inicial. Las condiciones quedan explícitas en la propuesta." },
 ];
 
 const technologies = [
@@ -255,29 +245,10 @@ const structuredData = {
       </div>
     </section>
 
-    <PortfolioMetrics />
-
-    <section id="problemas" class="home-section problems-section" aria-labelledby="problems-title">
-      <div class="home-heading">
-        <p class="section-index">01 / Qué problemas resuelvo</p>
-        <h2 id="problems-title">Cuando la operación crece, las herramientas improvisadas empiezan a costar.</h2>
-      </div>
-      <div class="problem-grid">
-        {problems.map((item, index) => (
-          <article>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <h3>{item.title}</h3>
-            <p>{item.problem}</p>
-            <div><small>Cómo lo abordo</small><strong>{item.solution}</strong></div>
-          </article>
-        ))}
-      </div>
-    </section>
-
     <section id="proyectos" class="home-section case-section" aria-labelledby="cases-title">
       <div class="home-heading">
-        <p class="section-index">02 / Casos de estudio</p>
-        <h2 id="cases-title">Proyectos reales explicados desde el problema, no desde la lista de tecnologías.</h2>
+        <p class="section-index">01 / Casos de estudio</p>
+        <h2 id="cases-title">Del trabajo cotidiano a un producto que funciona.</h2>
       </div>
 
       <p class="repository-note">Revisado el <time datetime="2026-11-13">13 de noviembre de 2026</time> · Gestión RRHH 1.0.8.9</p>
@@ -357,6 +328,25 @@ const structuredData = {
       </CaseMotion>
     </section>
 
+    <PortfolioMetrics />
+
+    <section id="problemas" class="home-section problems-section" aria-labelledby="problems-title">
+      <div class="home-heading">
+        <p class="section-index">02 / Qué problemas resuelvo</p>
+        <h2 id="problems-title">Cuando la operación crece, las herramientas improvisadas empiezan a costar.</h2>
+      </div>
+      <div class="problem-grid">
+        {problems.map((item, index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.problem}</p>
+            <div><small>Cómo lo abordo</small><strong>{item.solution}</strong></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <section id="servicios" class="home-section services-section" aria-labelledby="services-title">
       <div class="home-heading compact-heading">
         <p class="section-index">03 / Servicios</p>
@@ -367,12 +357,17 @@ const structuredData = {
           <article>
             <span>{service.number}</span>
             <h3>{service.title}</h3>
-            <dl>
-              <div><dt>Qué resuelve</dt><dd>{service.solves}</dd></div>
-              <div><dt>Puede incluir</dt><dd>{service.includes}</dd></div>
-              <div><dt>Ideal para</dt><dd>{service.ideal}</dd></div>
-            </dl>
-            <a href="#contacto">Consultar por este servicio <span aria-hidden="true">→</span></a>
+            <div class="service-content">
+              <p>{service.solves}</p>
+              <details class="service-scope">
+                <summary>Ver alcance <span aria-hidden="true">+</span></summary>
+                <dl>
+                  <div><dt>Puede incluir</dt><dd>{service.includes}</dd></div>
+                  <div><dt>Ideal para</dt><dd>{service.ideal}</dd></div>
+                </dl>
+                <a href="/contacto/">Consultar por este servicio <span aria-hidden="true">→</span></a>
+              </details>
+            </div>
           </article>
         ))}
       </div>
@@ -404,8 +399,8 @@ const structuredData = {
       <div class="trust-inner">
         <div class="trust-heading">
           <p class="section-index">05 / Base técnica</p>
-          <h2 id="trust-title">La tecnología respalda al servicio; no reemplaza el problema de negocio.</h2>
-          <p>Estas capacidades permiten entregar productos seguros, desplegables y mantenibles cuando el proyecto las necesita.</p>
+          <h2 id="trust-title">Una base para seguir creciendo.</h2>
+          <p>Una interfaz es el comienzo. El trabajo también incluye cómo se accede, cómo se validan los datos y cómo se mantiene el producto.</p>
         </div>
         <div class="trust-list">
           {assurances.map((item) => (

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import NidoPreview from "../../components/NidoPreview.astro";
+import "../../styles/project-pages.css";
 
 const title = "Nido Inmobiliaria | Beta técnica de producto B-Software";
 const description =
@@ -83,13 +84,13 @@ const structuredData = {
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <main class="nido-page">
+  <main class="nido-page project-case">
     <article>
       <header class="nido-hero">
         <a class="back-link" href="/#proyectos">← Volver a proyectos</a>
-        <p class="nido-label">Producto en desarrollo · Beta técnica</p>
+        <p class="nido-label">Nido Inmobiliaria · Beta técnica</p>
         <div class="nido-heading">
-          <h1>Una base digital para explorar y administrar propiedades.</h1>
+          <h1>Una búsqueda más clara para encontrar tu lugar.</h1>
           <div class="nido-lead">
             <p>
               Nido es una aplicación inmobiliaria en Flutter orientada a navegación de propiedades, autenticación y experiencia móvil, con web pública y distribución Android en preparación.
@@ -106,7 +107,30 @@ const structuredData = {
           <div><dt>Acceso</dt><dd>Autenticación · sesiones</dd></div>
           <div><dt>Próximos flujos</dt><dd>Propiedades · filtros · favoritos · contacto</dd></div>
         </dl>
+        <nav class="project-index" aria-label="Secciones del caso de estudio">
+          <a href="#product-view-title">Ver el producto <span aria-hidden="true">↓</span></a>
+          <a href="#state-title">Estado actual <span aria-hidden="true">↓</span></a>
+          <a href="#decisions-title">Decisiones técnicas <span aria-hidden="true">↓</span></a>
+        </nav>
       </header>
+
+      <section class="product-view" aria-labelledby="product-view-title">
+        <div class="product-view-copy">
+          <p class="section-number">Vista del producto</p>
+          <h2 id="product-view-title">La navegación se diseña primero para la decisión.</h2>
+          <p>
+            Capturas de la beta web pública tomadas el 11 de noviembre de 2026. Muestran la identidad actual, el buscador y las propiedades con fotos de demostración.
+          </p>
+        </div>
+
+        <figure class="product-capture">
+          <a href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir la beta web real de Nido Inmobiliaria">
+            <NidoPreview />
+          </a>
+          <figcaption>Captura del 11/11/2026 · Datos de demostración</figcaption>
+          <a class="product-demo-link" href={demoUrl} target="_blank" rel="noopener noreferrer">Abrir beta web ↗</a>
+        </figure>
+      </section>
 
       <section class="nido-section solve-section" aria-labelledby="solve-title">
         <div>
@@ -153,23 +177,7 @@ const structuredData = {
         </div>
       </section>
 
-      <section class="product-view" aria-labelledby="product-view-title">
-        <div class="product-view-copy">
-          <p class="section-number">04 / Vista del producto</p>
-          <h2 id="product-view-title">La navegación se diseña primero para la decisión.</h2>
-          <p>
-            Capturas de la beta web pública tomadas el 11 de noviembre de 2026. Muestran la identidad actual, el buscador y las propiedades con fotos de demostración.
-          </p>
-        </div>
 
-        <figure class="product-capture">
-          <a href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir la beta web real de Nido Inmobiliaria">
-            <NidoPreview />
-          </a>
-          <figcaption>Captura del 11/11/2026 · Datos de demostración</figcaption>
-          <a class="product-demo-link" href={demoUrl} target="_blank" rel="noopener noreferrer">Abrir beta web ↗</a>
-        </figure>
-      </section>
 
       <section class="nido-section learning-section" aria-labelledby="learning-title">
         <div>
@@ -185,8 +193,13 @@ const structuredData = {
 
       <section class="nido-cta">
         <div><p class="nido-label">Producto digital por etapas</p><h2>¿Tenés una idea que necesita convertirse en una primera versión usable?</h2></div>
-        <a class="button primary" href="/#contacto">Conversemos</a>
+        <a class="button primary" href="/contacto/">Conversemos <span aria-hidden="true">↗</span></a>
       </section>
+      <nav class="project-next" aria-label="Otros proyectos">
+        <span>Seguí explorando</span>
+        <a href="/proyectos/gestion-recursos-humanos/"><small>Sistemas internos</small><strong>Gestión de Recursos Humanos</strong><span aria-hidden="true">↗</span></a>
+        <a href="/proyectos/comparador-geolocalizado-de-precios/"><small>Aplicación Flutter</small><strong>Tiago Market</strong><span aria-hidden="true">↗</span></a>
+      </nav>
     </article>
   </main>
 

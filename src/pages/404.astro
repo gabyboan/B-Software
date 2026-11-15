@@ -2,6 +2,20 @@
 import Layout from "../layouts/Layout.astro";
 ---
 <Layout title="Página no encontrada | B-Software" description="Encontrá los proyectos, servicios y canales de contacto de B-Software." canonical="https://bsoftware.pages.dev/404" noindex navVariant="compact">
-  <main class="not-found"><p class="eyebrow">Error 404</p><h1>Esta página no está disponible.</h1><p>Podés volver al inicio, explorar los proyectos o contarme qué necesitás resolver.</p><div class="hero-actions"><a class="button primary" href="/">Volver al inicio</a><a class="button secondary" href="/contacto/">Contacto</a></div></main>
+  <main class="not-found">
+    <div class="not-found-copy"><p class="eyebrow">Error 404</p><h1>Esta página no está disponible.</h1><p>Podés volver al inicio, explorar los proyectos o contarme qué necesitás resolver.</p><div class="hero-actions"><a class="button primary" href="/">Volver al inicio</a><a class="button secondary" href="/contacto/">Contacto</a></div></div>
+    <nav class="not-found-projects" aria-label="Explorar proyectos"><p>Seguí explorando</p><a href="/proyectos/gestion-recursos-humanos/">Gestión RRHH <span aria-hidden="true">↗</span></a><a href="/proyectos/comparador-geolocalizado-de-precios/">Tiago Market <span aria-hidden="true">↗</span></a><a href="/proyectos/nido-inmobiliaria/">Nido Inmobiliaria <span aria-hidden="true">↗</span></a></nav>
+  </main>
 </Layout>
-<style>.not-found { max-width:1180px; margin:auto; padding:90px 20px 120px; min-height:60vh; }.not-found p:not(.eyebrow) { margin-top:24px; max-width:680px; color:var(--muted); line-height:1.8; }</style>
+<style>
+.not-found { max-width:1180px; margin:auto; padding:72px 20px 88px; display:grid; grid-template-columns:1.5fr 1fr; gap:80px; align-items:center; }
+.eyebrow { font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:#3049bd; }
+.not-found h1 { font-size:clamp(2.5rem,4.5vw,4.25rem); line-height:1.08; font-weight:500; letter-spacing:-.055em; }
+.not-found-copy > p:not(.eyebrow) { margin-top:24px; max-width:540px; color:#535b55; line-height:1.8; }
+.not-found-projects { display:grid; align-self:end; }
+.not-found-projects p { font-size:.75rem; color:#535b55; margin-bottom:16px; }
+.not-found-projects a { display:flex; justify-content:space-between; gap:24px; align-items:center; min-height:64px; border-top:1px solid #d4d6cc; }
+.not-found-projects a:last-child { border-bottom:1px solid #d4d6cc; }
+.not-found-projects a:hover { color:#3049bd; }
+@media(max-width:800px) { .not-found { grid-template-columns:1fr; gap:48px; padding-block:48px; } }
+</style>

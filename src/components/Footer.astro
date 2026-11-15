@@ -1,5 +1,6 @@
 <footer class="site-footer">
   <div class="footer-shell">
+    <div class="footer-invitation"><p>Hablemos de lo que sigue.</p><a href="/contacto/">Contame tu proyecto <span aria-hidden="true">↗</span></a></div>
     <div class="footer-main">
       <a class="footer-brand" href="/">
         <span class="footer-logo"><img src="/brand/logo-b-96.webp" alt="" width="96" height="96" loading="lazy" /></span>
@@ -28,6 +29,10 @@
 
 <style>
   .footer-shell { max-width:1180px; margin:auto; padding:28px 20px 16px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px 32px; }
+  .footer-invitation { grid-column:1/-1; display:flex; justify-content:space-between; gap:24px; align-items:center; border-bottom:1px solid #ffffff24; padding-bottom:28px; }
+  .footer-invitation p { color:#f5f3ed; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:450; line-height:1.2; letter-spacing:-.04em; }
+  .footer-invitation a { display:inline-flex; gap:24px; align-items:center; min-height:48px; color:#f5f3ed; border-bottom:1px solid #b7bdc7; font-size:.9rem; }
+  .footer-invitation a span { font-size:1.4rem; }
   .footer-main { display:grid; gap:8px; }
   .footer-statement { color:#b7bdc7; font-size:.82rem; }
   .footer-contact, .footer-legal { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; }
@@ -38,4 +43,5 @@
   .footer-legal a { font-size:.875rem; }
   @media(max-width:800px) { .footer-shell { grid-template-columns:1fr; gap:12px; padding-top:24px; } .footer-bottom { align-items:flex-start; flex-direction:column; gap:4px; padding-top:12px; } }
   @media(max-width:380px) { .footer-legal { gap:0 12px; } }
+  @media(max-width:560px) { .footer-invitation { align-items:flex-start; flex-direction:column; gap:12px; } }
 </style>
