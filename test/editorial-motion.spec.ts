@@ -29,10 +29,10 @@ test('reading progress stays accurate after viewport height and language changes
   await expect.poll(accurate).toBeLessThan(.002);
   const position = await page.evaluate(() => scrollY);
   await page.locator('[data-language-option="en"]').click();
-  await expect(page.locator('#services-title')).toContainText('Services');
+  await expect(page.locator('#services-title')).toHaveText('What you need to build.');
   await expect.poll(accurate).toBeLessThan(.002);
   expect(Math.abs(await page.evaluate(() => scrollY) - position)).toBeLessThan(3);
   await page.locator('[data-language-option="es"]').click();
-  await expect(page.locator('#services-title')).toContainText('Servicios');
+  await expect(page.locator('#services-title')).toHaveText('Qué necesitás construir.');
   await expect.poll(accurate).toBeLessThan(.002);
 });

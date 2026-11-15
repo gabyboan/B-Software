@@ -1,5 +1,14 @@
 // English copy includes the pages recovered from production on 2026-11-11.
 export const englishTranslations: Record<string, string> = {
+  "Qué necesitás construir.": "What you need to build.",
+  "Del primer problema a la primera versión.": "From the first problem to the first version.",
+  "Cada etapa deja algo concreto.": "Each stage produces something tangible.",
+  "Un mapa del proceso actual.": "A map of the current process.",
+  "Un alcance y criterios de aceptación.": "A scope and acceptance criteria.",
+  "Avances funcionales para revisar.": "Working increments to review.",
+  "Una versión validada y documentada.": "A validated, documented version.",
+  "Decisiones antes de código.": "Decisions before code.",
+  "Trato directo con quien diseña y desarrolla.": "Work directly with the person who designs and builds.",
   "Software a medida, sistemas de gestión, aplicaciones móviles y automatización para empresas. Desde Paraná, Argentina.": "Custom software, management systems, mobile apps and business automation. Based in Paraná, Argentina.",
   "Datos concretos.": "Concrete facts.",
   "Sin métricas infladas.": "No inflated metrics.",

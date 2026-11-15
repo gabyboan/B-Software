@@ -18,7 +18,7 @@ function setup() {
   running.clear();
   if (preference.matches || !('IntersectionObserver' in window)) return;
 
-  document.querySelectorAll('.hero-copy > *, .hero-system').forEach((element, index) => {
+  document.querySelectorAll('.hero-copy > :not(h1), .hero-system').forEach((element, index) => {
     // Keep the LCP heading fully painted from the first frame.
     animate(element, [{ transform: 'translateY(22px)' }, { transform: 'translateY(0)' }], Math.min(index * 55, 250), 800);
   });
@@ -30,7 +30,10 @@ function setup() {
       observer!.unobserve(entry.target);
       const siblings = Array.from(entry.target.parentElement?.children || []);
       const delay = Math.min(siblings.indexOf(entry.target) % 3, 2) * 65;
-      animate(entry.target, [{ opacity: .25, transform: 'translateY(26px)' }, { opacity: 1, transform: 'translateY(0)' }], delay);
+      const service = entry.target.matches('.services-list > article');
+      animate(entry.target, service
+        ? [{ transform: 'translateX(18px)' }, { transform: 'translateX(0)' }]
+        : [{ opacity: .25, transform: 'translateY(26px)' }, { opacity: 1, transform: 'translateY(0)' }], delay);
     });
   }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
   document.querySelectorAll(selector).forEach(element => observer!.observe(element));
